@@ -20,7 +20,7 @@ interface EcosystemSectionProps {
   onEditionChange: (edition: EditionId) => void;
 }
 
-const DEFAULT_COMMAND = 'sethos --info';
+const DEFAULT_COMMAND = 'Aperçu du statut — simulation';
 
 function EcosystemIcon({
   icon,
@@ -139,7 +139,7 @@ export function EcosystemSection({
           ]
         : TERMINAL_COMMANDS[trimmed] ?? [
             `zsh: command not found: ${trimmed}`,
-            'Astuce : essayez "sethos --help", "sethos --info" ou "uname -a".',
+            'Aperçu simulé uniquement : aucune commande système n'est exécutée.',
           ];
 
     setHistory((prev) => [...prev.slice(-2), { cmd: trimmed, output: dynamicOutput }]);
