@@ -1,3 +1,5 @@
+![Logo officiel SETH-OS](https://img.recraft.ai/icyTC5RpShxOzlm12hCBGINRROQ43YWMTuZjtGN_A_Q/raw:1/plain/abs://prod/images/59a17676-b105-4450-9907-ce1d4438bc34)
+
 # SETH-OS
 
 **SETH-OS est un projet de distribution Linux initié en Côte d’Ivoire, avec l’ambition de proposer un système accessible, personnalisable et utile aux utilisateurs du monde entier.**
