@@ -34,7 +34,7 @@ export function Footer({ onOpenModal }: FooterProps) {
                   onClick={() => onOpenModal('download')}
                   className="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change cursor-pointer"
                 >
-                  Téléchargement ISO
+                  Disponibilité de l’ISO
                 </button>
               </li>
               <li>
