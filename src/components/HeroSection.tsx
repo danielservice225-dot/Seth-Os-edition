@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { BookOpen, Cpu, Download, Monitor, Zap } from 'lucide-react';
+import { BookOpen, Cpu, FileText, Monitor, Zap } from 'lucide-react';
 import { HERO_IMAGE_URL, ModalType } from '../data/sethosData';
 import { ImageWithFallback } from './ImageWithFallback';
 
@@ -74,7 +74,7 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
             onClick={() => onOpenModal('release-notes')}
             className="btn-primary-glow inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover font-label text-label-lg whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Suivre le projet</span>
           </button>
 
