@@ -161,7 +161,7 @@ export const ECOSYSTEM_CARDS = [
     title: 'Compatibilité Logicielle',
     description:
       'La base prévoit des outils Linux et de développement ; les applications et conteneurs spécifiques restent à intégrer et tester.',
-    tags: ['Flatpak', 'OCI / Docker', 'POSIX'],
+    tags: ['Étude future', 'À intégrer', 'À valider'],
     icon: 'code' as const,
   },
   {
@@ -252,9 +252,9 @@ export const COMMUNITY_CARDS = [
 
 export const TERMINAL_COMMANDS: Record<string, string[]> = {
   'sethos --help': [
-    'Commandes disponibles :',
-    '  sethos --info       Informations noyau et mémoire',
-    '  sethos --edition    Détails de l’édition active',
+    'Simulation de documentation — ce terminal ne lance aucune commande réelle :',
+    '  sethos --info       commande prévue, non implémentée',
+    '  sethos --edition    commande prévue, non implémentée',
     '  uname -a            Architecture système',
     '  free -h             Utilisation de la mémoire vive',
     '  clear               Effacer l’affichage',
@@ -264,12 +264,12 @@ export const TERMINAL_COMMANDS: Record<string, string[]> = {
   ],
   'free -h': [
     '               total        used        free      shared  buff/cache',
-    'Mem:            15Gi       380Mi        13Gi        42Mi       1.8Gi',
-    'Swap:          4.0Gi          0B       4.0Gi',
+    'RAM : aucune mesure réelle disponible',
+    'Swap : dépendra de la configuration finale',
   ],
   'sethos --edition': [
-    'release: Prototype live · validation en cours (LTS)',
+    'release: aucune version stable publiée',
     'desktop: XFCE prévu dans la configuration Ubuntu',
-    'updates: mécanisme standard Ubuntu à valider',
+    'updates: politique de mise à jour à documenter',
   ],
 };
