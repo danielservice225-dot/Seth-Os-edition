@@ -1,4 +1,4 @@
-export type EditionId = "standard' | 'lite";
+export type EditionId = 'standard' | 'lite';
 
 export type ModalType =
   | null
@@ -43,11 +43,11 @@ export const HERO_IMAGE_URL =
   'https://lh3.googleusercontent.com/aida/ALJJyrCV1vUzIh0mUp93m4fV0SgIvO-PXgGWUydQxpJr3b8IYcw_8kV2jS3dqYIAAvga8AkQa7pw_zwBSF6LtY3E8stlNhxMp4Rz7IqvDh6ryaF44qCESX2zH7dO_TIvibNrDw0YX7YQg4EVHiAPZj58gNd5lDHb0i9GiNiHk7fi43A5UBAgeZ_DCTVFnZQdaKiPHer2QT5DsbZaeF9P285NQTee541-C_XlpQuNzuwyaNACZa1Ly8uRbbENKsb6Zg';
 
 export const NAV_LINKS = [
-  { label: "Accueil', href: '#accueil" },
-  { label: "Fonctionnalités', href: '#fonctionnalites" },
-  { label: "Aperçu', href: '#apercu" },
-  { label: "Prérequis', href: '#prerequis" },
-  { label: "Documentation', href: '#ecosysteme" },
+  { label: 'Accueil', href: '#accueil' },
+  { label: 'Fonctionnalités', href: '#fonctionnalites' },
+  { label: 'Aperçu', href: '#apercu' },
+  { label: 'Prérequis', href: '#prerequis' },
+  { label: 'Documentation', href: '#ecosysteme' },
 ] as const;
 
 export const GALLERY_ITEMS: GalleryItem[] = [
@@ -153,7 +153,7 @@ export const ECOSYSTEM_CARDS = [
     title: 'Productivité & Bureautique',
     description:
       'Les applications bureautiques ne sont pas encore incluses dans la configuration de base actuellement versionnée.',
-    tags: [".docx', '.xlsx', '.pptx', '.pdf"],
+    tags: ['.docx', '.xlsx', '.pptx', '.pdf'], 
     icon: 'file-text' as const,
   },
   {
@@ -161,7 +161,7 @@ export const ECOSYSTEM_CARDS = [
     title: 'Compatibilité Logicielle',
     description:
       'La base prévoit des outils Linux et de développement ; les applications et conteneurs spécifiques restent à intégrer et tester.',
-    tags: ["Étude future', 'À intégrer', 'À valider"],
+    tags: ['Étude future', 'À intégrer', 'À valider'], 
     icon: 'code' as const,
   },
   {
@@ -169,7 +169,7 @@ export const ECOSYSTEM_CARDS = [
     title: 'Assistant IA — objectif futur',
     description:
       'Assistant IA : objectif futur, pas de composant intégré démontré dans le dépôt de référence.',
-    tags: ["Exécution locale', 'Raccourci global"],
+    tags: ['Exécution locale', 'Raccourci global'], 
     icon: 'sparkles' as const,
   },
 ];
@@ -220,10 +220,10 @@ export const BENTO_FEATURES = [
 ];
 
 export const SYSTEM_REQUIREMENTS = [
-  { label: "Processeur', value: 'À déterminer après tests', icon: 'cpu" as const },
-  { label: "Mémoire vive', value: 'À mesurer', icon: 'memory" as const },
-  { label: "Stockage', value: 'À confirmer', icon: 'hard-drive" as const },
-  { label: "Graphismes', value: 'À confirmer', icon: 'monitor" as const },
+  { label: 'Processeur', value: 'À déterminer après tests', icon: 'cpu' as const },
+  { label: 'Mémoire vive', value: 'À mesurer', icon: 'memory' as const },
+  { label: 'Stockage', value: 'À confirmer', icon: 'hard-drive' as const },
+  { label: 'Graphismes', value: 'À confirmer', icon: 'monitor' as const },
 ];
 
 export const COMMUNITY_CARDS = [
