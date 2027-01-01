@@ -337,8 +337,8 @@ export function InfoModal({
               </p>
               <div className="bg-surface border border-outline-subtle rounded-lg p-gutter-md font-mono text-mono-sm text-silver-muted overflow-x-auto">
                 <div>git clone https://github.com/danielservice225-dot/sethOS.git</div>
-                <div className="text-on-surface-variant mt-1"># Lancer les tests d’interface</div>
-                <div>cd sethos-shell &amp;&amp; meson setup build &amp;&amp; ninja -C build test</div>
+                <div className="text-on-surface-variant mt-1"># Dépôt de référence du prototype Ubuntu</div>
+                <div># Consultez les sources et la documentation du projet sur GitHub</div>
               </div>
             </div>
           )}
@@ -346,11 +346,11 @@ export function InfoModal({
           {modal === 'organizations' && (
             <div className="flex flex-col gap-gutter-md">
               <p className="font-body text-body-md text-on-surface-variant">
-                Demandez une image préconfigurée, un accompagnement de migration ou un contrat de support adapté à votre structure.
+                SETH-OS est un projet en développement. Aucun service de support ou de déploiement commercial n'est actuellement proposé.
               </p>
               {contactSent ? (
                 <div className="bg-surface border border-emerald-dot/40 rounded-lg p-gutter-md font-body text-body-sm text-on-surface">
-                  Votre demande a bien été enregistrée pour <span className="font-medium">{contactEmail}</span>. Notre équipe vous recontactera sous 48 heures ouvrées.
+                  Ce formulaire est une maquette locale : aucune demande n'est envoyée ni enregistrée.
                 </div>
               ) : (
                 <form onSubmit={handleContactSubmit} className="flex flex-col gap-gutter-md">
@@ -385,9 +385,10 @@ export function InfoModal({
                   )}
                   <button
                     type="submit"
+                    disabled
                     className="btn-primary-glow self-start px-gutter-lg py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer"
                   >
-                    Envoyer la demande
+                    Formulaire de démonstration uniquement
                   </button>
                 </form>
               )}
@@ -397,10 +398,10 @@ export function InfoModal({
           {modal === 'release-notes' && (
             <div className="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-variant">
               <ul className="space-y-2 list-disc list-inside">
-                <li>Noyau Linux 6.12 LTS optimisé avec démarrage parallèle des services (3,4 s en Standard, 2,1 s en Lite).</li>
-                <li>Compositeur Wayland natif avec rendu Vulkan et prise en charge complète du pavage au clavier.</li>
-                <li>Chiffrement disque LUKS2 intégré à l’installateur et bac à sable strict par défaut.</li>
-                <li>Mises à niveau atomiques avec points de restauration automatiques avant chaque redémarrage.</li>
+                <li>Base de travail configurée pour Ubuntu 24.04 LTS (Noble), architecture AMD64.</li>
+                <li>Image live prévue avec XFCE et composants Ubuntu standards.</li>
+                <li>Liste de paquets de développement et d’électronique définie ; présence dans l’image à confirmer après build.</li>
+                <li>ISO, démarrage BIOS/UEFI et installation disque : validation encore nécessaire. Aucune version stable publiée.</li>
               </ul>
             </div>
           )}
@@ -408,10 +409,10 @@ export function InfoModal({
           {modal === 'security' && (
             <div className="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-variant">
               <p>
-                Toutes les images ISO de SethOS Desktop 1.0 sont compilées de manière reproductible et signées numériquement.
+                Aucune ISO publique vérifiée n'est actuellement disponible. La reproductibilité et la signature des images ne sont pas établies.
               </p>
               <p>
-                Le pare-feu applicatif est actif dès le premier démarrage, aucune télémétrie n’est collectée, et les applications installées via Flatpak s’exécutent dans un espace isolé.
+                La configuration de sécurité doit encore être auditée. Le dépôt ne démontre pas un pare-feu applicatif, un sandbox Flatpak par défaut ni une politique de télémétrie validée.
               </p>
             </div>
           )}
@@ -419,7 +420,7 @@ export function InfoModal({
           {modal === 'legal' && (
             <div className="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-variant">
               <p>
-                © 2026 SethOS. Les composants système sont distribués sous licences open source respectives (GPLv2, MIT, Apache 2.0).
+                © 2027 SETH-OS. Les composants système sont distribués sous licences open source respectives (GPLv2, MIT, Apache 2.0).
               </p>
               <p>
                 Ce site ne dépose aucun traceur publicitaire et ne transmet aucune donnée personnelle à des tiers.
