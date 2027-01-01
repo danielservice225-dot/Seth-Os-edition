@@ -185,13 +185,14 @@ export function InfoModal({
                         key={a}
                         type="button"
                         onClick={() => setArch(a)}
+                        disabled={a === 'arm64'}
                         className={`px-3 py-2 rounded-md font-mono text-mono-sm transition-colors cursor-pointer ${
                           arch === a
                             ? 'bg-primary text-on-primary'
                             : 'text-on-surface-variant hover:text-on-surface'
                         }`}
                       >
-                        {a}
+                        {a === 'arm64' ? 'arm64 · non disponible' : a}
                       </button>
                     ))}
                   </div>
@@ -215,6 +216,7 @@ export function InfoModal({
                     <button
                       type="button"
                       onClick={handleCopyChecksum}
+                      disabled
                       className="inline-flex items-center gap-1.5 font-label text-label-sm text-primary-hover hover:text-on-primary-container cursor-pointer"
                     >
                       {copied ? (
@@ -423,7 +425,7 @@ export function InfoModal({
                 © 2027 SETH-OS. Les composants système sont distribués sous licences open source respectives (GPLv2, MIT, Apache 2.0).
               </p>
               <p>
-                Ce site ne dépose aucun traceur publicitaire et ne transmet aucune donnée personnelle à des tiers.
+                Les pratiques de confidentialité du site et des futurs composants devront être documentées avant toute déclaration de conformité.
               </p>
             </div>
           )}
