@@ -20,7 +20,7 @@ interface EcosystemSectionProps {
   onEditionChange: (edition: EditionId) => void;
 }
 
-const DEFAULT_COMMAND = 'sethos --info';
+const DEFAULT_COMMAND = 'Aperçu du statut — simulation';
 
 function EcosystemIcon({
   icon,
@@ -139,7 +139,7 @@ export function EcosystemSection({
           ]
         : TERMINAL_COMMANDS[trimmed] ?? [
             `zsh: command not found: ${trimmed}`,
-            'Astuce : essayez "sethos --help", "sethos --info" ou "uname -a".',
+            'Aperçu simulé uniquement : aucune commande système n'est exécutée.',
           ];
 
     setHistory((prev) => [...prev.slice(-2), { cmd: trimmed, output: dynamicOutput }]);
@@ -154,7 +154,7 @@ export function EcosystemSection({
         <div className="reveal-item flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg mb-section-sm">
           <div className="max-w-2xl">
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface mb-gutter-sm">
-              Tout ce dont vous avez besoin, prêt dès le démarrage.
+              Base technique et outils envisagés
             </h2>
             <p
               id="edition-description"
@@ -230,7 +230,7 @@ export function EcosystemSection({
               <div className="inline-flex items-center gap-gutter-sm">
                 <Terminal className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
                 <span className="font-mono text-mono-sm text-silver-muted">
-                  sethos-shell — zsh
+                  Aperçu illustratif — terminal non connecté
                 </span>
               </div>
               <button
@@ -249,7 +249,7 @@ export function EcosystemSection({
               {(typedCmd || isAnimating) && (
                 <>
                   <div className="whitespace-nowrap">
-                    <span className="text-on-primary-container">camille@sethos</span>{' '}
+                    <span className="text-on-primary-container">aperçu@sethos</span>{' '}
                     <span className="text-on-surface-variant">~ %</span>{' '}
                     <span>{typedCmd}</span>
                     {isAnimating && <span className="terminal-cursor ml-0.5" />}
@@ -272,7 +272,7 @@ export function EcosystemSection({
               {history.map((entry, hIdx) => (
                 <div key={hIdx} className="mt-1 flex flex-col gap-1">
                   <div className="whitespace-nowrap">
-                    <span className="text-on-primary-container">camille@sethos</span>{' '}
+                    <span className="text-on-primary-container">aperçu@sethos</span>{' '}
                     <span className="text-on-surface-variant">~ %</span>{' '}
                     <span>{entry.cmd}</span>
                   </div>
@@ -290,14 +290,14 @@ export function EcosystemSection({
                   className="mt-auto pt-2 flex items-center gap-1.5"
                 >
                   <span className="text-on-primary-container shrink-0">
-                    camille@sethos
+                    aperçu@sethos
                   </span>
                   <span className="text-on-surface-variant shrink-0">~ %</span>
                   <input
                     type="text"
                     value={customInput}
                     onChange={(e) => setCustomInput(e.target.value)}
-                    placeholder="sethos --help"
+                    placeholder="Aperçu de commandes (simulation)"
                     aria-label="Commande du terminal SethOS"
                     className="flex-1 min-w-[120px] bg-transparent border-none p-0 font-mono text-mono-sm text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:ring-0"
                   />
@@ -313,14 +313,14 @@ export function EcosystemSection({
                 aria-hidden="true"
               />
               <span className="font-label text-label-lg">
-                Gestion énergétique avancée
+                Gestion énergétique — à étudier
               </span>
             </div>
             <h3 className="font-headline text-headline-md text-on-surface">
-              Démarrage instantané et empreinte mémoire minimale.
+              Performances à mesurer après construction
             </h3>
             <p className="font-body text-body-md text-on-surface-variant text-balance">
-              Le planificateur SethOS suspend intelligemment les processus inactifs pour libérer la mémoire vive et prolonger votre autonomie.
+              Aucun planificateur spécifique SethOS n'est actuellement intégré. Les performances et la consommation mémoire seront mesurées sur une image démarrée.
             </p>
             <div className="grid grid-cols-2 gap-gutter-md pt-gutter-xs">
               <div className="bg-surface border border-outline-subtle rounded-lg p-gutter-md flex flex-col gap-gutter-xs">

@@ -21,7 +21,7 @@ export function Footer({ onOpenModal }: FooterProps) {
               </span>
             </a>
             <p className="font-body text-body-sm text-on-surface-variant">
-              Système d’exploitation nouvelle génération conçu pour la vitesse, la sécurité et la productivité.
+              Distribution Linux en développement, basée sur des composants Ubuntu et Linux existants.
             </p>
           </div>
 
@@ -34,7 +34,7 @@ export function Footer({ onOpenModal }: FooterProps) {
                   onClick={() => onOpenModal('download')}
                   className="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change cursor-pointer"
                 >
-                  Téléchargement ISO
+                  Disponibilité de l’ISO
                 </button>
               </li>
               <li>
@@ -127,10 +127,10 @@ export function Footer({ onOpenModal }: FooterProps) {
 
         <div className="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
           <span className="font-body text-body-sm text-on-surface-variant">
-            © 2026 SethOS
+            © 2027 SETH-OS
           </span>
           <span className="font-mono text-mono-sm text-on-surface-variant">
-            SethOS Desktop 1.0 • x86_64 / ARM64
+            Prototype Ubuntu 24.04 • AMD64
           </span>
         </div>
       </div>

@@ -81,8 +81,8 @@ export function InfoModal({
 
   const modalMeta: Record<Exclude<ModalType, null>, { title: string; subtitle: string }> = {
     download: {
-      title: 'Télécharger SethOS Desktop 1.0',
-      subtitle: 'Sélectionnez votre édition et l’architecture cible.',
+      title: 'Disponibilité de SETH-OS',
+      subtitle: 'Aucune image ISO vérifiée n'est actuellement publiée.',
     },
     docs: {
       title: 'Documentation SethOS',
@@ -98,19 +98,19 @@ export function InfoModal({
     },
     organizations: {
       title: 'SethOS pour les organisations',
-      subtitle: 'Déploiement de parc, support dédié et images certifiées.',
+      subtitle: 'Projet en développement ; aucun support commercial ni image certifiée n'est disponible.',
     },
     'release-notes': {
       title: 'Notes de version — Desktop 1.0',
-      subtitle: 'Publiée le 1er janvier 2027 · Noyau 6.12 LTS.',
+      subtitle: 'Prototype en développement · aucune version stable publiée.',
     },
     security: {
       title: 'Sécurité & Audits',
-      subtitle: 'Isolation par bac à sable, chiffrement natif et transparence.',
+      subtitle: 'Les mécanismes de sécurité spécifiques restent à intégrer et auditer.',
     },
     legal: {
       title: 'Mentions légales',
-      subtitle: 'Informations de licence et respect de la vie privée.',
+      subtitle: 'Informations générales sur le projet et ses composants amont.',
     },
   };
 
@@ -185,13 +185,14 @@ export function InfoModal({
                         key={a}
                         type="button"
                         onClick={() => setArch(a)}
+                        disabled={a === 'arm64'}
                         className={`px-3 py-2 rounded-md font-mono text-mono-sm transition-colors cursor-pointer ${
                           arch === a
                             ? 'bg-primary text-on-primary'
                             : 'text-on-surface-variant hover:text-on-surface'
                         }`}
                       >
-                        {a}
+                        {a === 'arm64' ? 'arm64 · non disponible' : a}
                       </button>
                     ))}
                   </div>
@@ -215,6 +216,7 @@ export function InfoModal({
                     <button
                       type="button"
                       onClick={handleCopyChecksum}
+                      disabled
                       className="inline-flex items-center gap-1.5 font-label text-label-sm text-primary-hover hover:text-on-primary-container cursor-pointer"
                     >
                       {copied ? (
@@ -244,10 +246,10 @@ export function InfoModal({
                   />
                   <div className="flex flex-col gap-1">
                     <span className="font-title text-title-md text-on-surface">
-                      Image ISO prête pour démonstration
+                      Aucune image ISO publiée
                     </span>
                     <p className="font-body text-body-sm text-on-surface-variant">
-                      Vérifiez l’intégrité de <code className="font-mono text-silver-muted">{fileName}</code> avec{' '}
+                      Aucune ISO validée n'est disponible pour le moment. <code className="font-mono text-silver-muted">{fileName}</code> avec{' '}
                       <code className="font-mono text-silver-muted">sha256sum -c</code> avant de créer votre clé USB amorçable.
                     </p>
                   </div>
@@ -255,12 +257,12 @@ export function InfoModal({
               ) : (
                 <button
                   type="button"
-                  onClick={() => setDownloadStarted(true)}
+                  disabled
                   className="btn-primary-glow w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer"
                 >
                   <Download className="w-4 h-4" aria-hidden="true" />
                   <span>
-                    Télécharger {activeEdition.shortName} ({activeEdition.isoSize})
+                    Aucune ISO vérifiée disponible
                   </span>
                 </button>
               )}
@@ -269,12 +271,20 @@ export function InfoModal({
 
           {modal === 'docs' && (
             <div className="flex flex-col gap-gutter-md">
+              <a
+                href="https://github.com/danielservice225-dot/sethOS/blob/main/docs/FEATURE-STATUS.md"
+                target="_blank"
+                rel="noreferrer"
+                className="font-label text-label-sm text-primary-hover underline underline-offset-4"
+              >
+                Consulter le registre technique et les fonctionnalités vérifiées
+              </a>
               <div className="flex flex-col gap-gutter-xs">
                 <h4 className="font-title text-title-md text-on-surface">
                   1. Installation rapide
                 </h4>
                 <p className="font-body text-body-sm text-on-surface-variant">
-                  Écrivez l’image ISO sur une clé USB de 4 Go minimum, démarrez en mode Live pour tester votre matériel, puis lancez l’installateur guidé avec chiffrement LUKS2 optionnel.
+                  La procédure d'installation n'est pas encore disponible. La configuration Ubuntu actuellement versionnée désactive l'installateur. Attendez la publication d'une ISO et de sa documentation de test.
                 </p>
               </div>
               <div className="bg-surface border border-outline-subtle rounded-lg p-gutter-md font-mono text-mono-sm text-silver-muted overflow-x-auto">
@@ -282,7 +292,7 @@ export function InfoModal({
                   <Terminal className="w-4 h-4" aria-hidden="true" />
                   <span>Création de clé USB amorçable</span>
                 </div>
-                <code>sudo dd if=sethos-desktop-1.0-standard-x86_64.iso of=/dev/sdX bs=4M status=progress</code>
+                <code>Aucune commande de création de clé : aucun fichier ISO vérifié n'est publié.</code>
               </div>
               <div className="flex flex-col gap-gutter-xs">
                 <h4 className="font-title text-title-md text-on-surface">
@@ -290,10 +300,10 @@ export function InfoModal({
                 </h4>
                 <div className="divide-y divide-outline-subtle border border-outline-subtle rounded-lg bg-surface">
                   {[
-                    ['Super + Espace', 'Ouvrir le lanceur universel d’applications'],
-                    ['Super + Flèches', 'Paver ou redimensionner la fenêtre active'],
-                    ['Super + Ctrl + T', 'Ouvrir le Terminal accéléré GPU'],
-                    ['Super + A', 'Afficher le Centre de contrôle rapide'],
+                    ['Super + Espace', 'Raccourci à définir après intégration du bureau SethOS'],
+                    ['Super + Flèches', 'Raccourci non validé'],
+                    ['Super + Ctrl + T', 'Raccourci non validé'],
+                    ['Super + A', 'Raccourci non validé'], 
                   ].map(([shortcut, desc]) => (
                     <div
                       key={shortcut}
@@ -315,16 +325,16 @@ export function InfoModal({
           {modal === 'community' && (
             <div className="flex flex-col gap-gutter-md font-body text-body-md text-on-surface-variant">
               <p>
-                La communauté SethOS réunit utilisateurs, administrateurs système et passionnés d’open source autour d’espaces d’échange entièrement en français.
+                La communauté est en construction. Les canaux officiels seront annoncés lorsqu'ils seront opérationnels.
               </p>
               <div className="divide-y divide-outline-subtle border border-outline-subtle rounded-lg bg-surface">
                 <div className="p-gutter-md">
-                  <div className="font-title text-title-md text-on-surface">Forum d’entraide</div>
-                  <div className="text-body-sm mt-0.5">Guides pas-à-pas, compatibilité matérielle et astuces bureau.</div>
+                  <div className="font-title text-title-md text-on-surface">Espaces communautaires</div>
+                  <div className="text-body-sm mt-0.5">Les guides et procédures de support seront publiés progressivement.</div>
                 </div>
                 <div className="p-gutter-md">
-                  <div className="font-title text-title-md text-on-surface">Salons Matrix en direct</div>
-                  <div className="text-body-sm mt-0.5">Discussions quotidiennes avec l’équipe de maintenance et les contributeurs.</div>
+                  <div className="font-title text-title-md text-on-surface">Canaux de discussion</div>
+                  <div className="text-body-sm mt-0.5">Aucun salon de discussion public n'est confirmé pour le moment.</div>
                 </div>
               </div>
             </div>
@@ -333,12 +343,12 @@ export function InfoModal({
           {modal === 'contribute' && (
             <div className="flex flex-col gap-gutter-md font-body text-body-md text-on-surface-variant">
               <p>
-                SethOS est publié sous licences libres. Vous pouvez contribuer au noyau, à l’interface bureau, aux traductions ou aux rapports d’anomalies.
+                Le code source et les contributions sont suivis dans les dépôts GitHub du projet. SethOS ne développe pas actuellement son propre noyau.
               </p>
               <div className="bg-surface border border-outline-subtle rounded-lg p-gutter-md font-mono text-mono-sm text-silver-muted overflow-x-auto">
-                <div>git clone https://git.sethos.org/desktop/sethos-shell.git</div>
-                <div className="text-on-surface-variant mt-1"># Lancer les tests d’interface</div>
-                <div>cd sethos-shell &amp;&amp; meson setup build &amp;&amp; ninja -C build test</div>
+                <div>git clone https://github.com/danielservice225-dot/sethOS.git</div>
+                <div className="text-on-surface-variant mt-1"># Dépôt de référence du prototype Ubuntu</div>
+                <div># Consultez les sources et la documentation du projet sur GitHub</div>
               </div>
             </div>
           )}
@@ -346,11 +356,11 @@ export function InfoModal({
           {modal === 'organizations' && (
             <div className="flex flex-col gap-gutter-md">
               <p className="font-body text-body-md text-on-surface-variant">
-                Demandez une image préconfigurée, un accompagnement de migration ou un contrat de support adapté à votre structure.
+                SETH-OS est un projet en développement. Aucun service de support ou de déploiement commercial n'est actuellement proposé.
               </p>
               {contactSent ? (
                 <div className="bg-surface border border-emerald-dot/40 rounded-lg p-gutter-md font-body text-body-sm text-on-surface">
-                  Votre demande a bien été enregistrée pour <span className="font-medium">{contactEmail}</span>. Notre équipe vous recontactera sous 48 heures ouvrées.
+                  Ce formulaire est une maquette locale : aucune demande n'est envoyée ni enregistrée.
                 </div>
               ) : (
                 <form onSubmit={handleContactSubmit} className="flex flex-col gap-gutter-md">
@@ -385,9 +395,10 @@ export function InfoModal({
                   )}
                   <button
                     type="submit"
+                    disabled
                     className="btn-primary-glow self-start px-gutter-lg py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer"
                   >
-                    Envoyer la demande
+                    Formulaire de démonstration uniquement
                   </button>
                 </form>
               )}
@@ -397,10 +408,10 @@ export function InfoModal({
           {modal === 'release-notes' && (
             <div className="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-variant">
               <ul className="space-y-2 list-disc list-inside">
-                <li>Noyau Linux 6.12 LTS optimisé avec démarrage parallèle des services (3,4 s en Standard, 2,1 s en Lite).</li>
-                <li>Compositeur Wayland natif avec rendu Vulkan et prise en charge complète du pavage au clavier.</li>
-                <li>Chiffrement disque LUKS2 intégré à l’installateur et bac à sable strict par défaut.</li>
-                <li>Mises à niveau atomiques avec points de restauration automatiques avant chaque redémarrage.</li>
+                <li>Base de travail configurée pour Ubuntu 24.04 LTS (Noble), architecture AMD64.</li>
+                <li>Image live prévue avec XFCE et composants Ubuntu standards.</li>
+                <li>Liste de paquets de développement et d’électronique définie ; présence dans l’image à confirmer après build.</li>
+                <li>ISO, démarrage BIOS/UEFI et installation disque : validation encore nécessaire. Aucune version stable publiée.</li>
               </ul>
             </div>
           )}
@@ -408,10 +419,10 @@ export function InfoModal({
           {modal === 'security' && (
             <div className="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-variant">
               <p>
-                Toutes les images ISO de SethOS Desktop 1.0 sont compilées de manière reproductible et signées numériquement.
+                Aucune ISO publique vérifiée n'est actuellement disponible. La reproductibilité et la signature des images ne sont pas établies.
               </p>
               <p>
-                Le pare-feu applicatif est actif dès le premier démarrage, aucune télémétrie n’est collectée, et les applications installées via Flatpak s’exécutent dans un espace isolé.
+                La configuration de sécurité doit encore être auditée. Le dépôt ne démontre pas un pare-feu applicatif, un sandbox Flatpak par défaut ni une politique de télémétrie validée.
               </p>
             </div>
           )}
@@ -419,10 +430,10 @@ export function InfoModal({
           {modal === 'legal' && (
             <div className="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-variant">
               <p>
-                © 2026 SethOS. Les composants système sont distribués sous licences open source respectives (GPLv2, MIT, Apache 2.0).
+                © 2027 SETH-OS. Les composants système sont distribués sous licences open source respectives (GPLv2, MIT, Apache 2.0).
               </p>
               <p>
-                Ce site ne dépose aucun traceur publicitaire et ne transmet aucune donnée personnelle à des tiers.
+                Les pratiques de confidentialité du site et des futurs composants devront être documentées avant toute déclaration de conformité.
               </p>
             </div>
           )}
