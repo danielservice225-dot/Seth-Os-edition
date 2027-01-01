@@ -1,0 +1,6 @@
+{
+  "name": "SethOS",
+  "description": "La puissance et la fluidité repensées pour votre quotidien. Une architecture moderne, sécurisée et open source.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

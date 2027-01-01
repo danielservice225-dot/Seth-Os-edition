@@ -1,0 +1,1193 @@
+<!DOCTYPE html><html lang="fr" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SethOS — La puissance et la fluidité repensées pour votre quotidien</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="86b1228c98dae344===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#346EF6',
+        'primary-container': '#002A78',
+        'on-primary-container': '#DBE1FF',
+        'surface': '#080C14',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#94A3B8',
+        'surface-container': '#0F1623',
+        'on-surface-container': '#F1F5F9',
+        'surface-container-high': '#162032',
+        'on-surface-container-high': '#F8FAFC',
+        'surface-glass': '#080C14',
+        'outline': '#2C3039',
+        'outline-subtle': '#1B2333',
+        'emerald-dot': '#10B981',
+        'silver-muted': '#CBD5E1',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+
+    .hero-ambient-glow {
+      background: radial-gradient(ellipse 65% 55% at 50% 48%, rgba(37, 99, 235, 0.30) 0%, rgba(37, 99, 235, 0.08) 45%, rgba(8, 12, 20, 0) 75%);
+    }
+
+    /* 3D Scroll Tilt on Hero Laptop Mockup */
+    .hero-tilt-stage {
+      perspective: 1200px;
+    }
+    .hero-tilt-card {
+      transform: rotateX(14deg) scale(0.96);
+      transform-origin: center bottom;
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    /* Magnetic Spotlight Cards */
+    .spotlight-card {
+      position: relative;
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(420px circle at var(--mouse-x) var(--mouse-y), rgba(37, 99, 235, 0.14), transparent 60%);
+      opacity: 0;
+      transition: opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+    .spotlight-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Stagger Reveal */
+    @keyframes spring-reveal {
+      from {
+        opacity: 0.65;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .reveal-item {
+      will-change: transform, opacity;
+    }
+    .reveal-item.reveal-animate {
+      animation: spring-reveal 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Terminal Cursor Blink */
+    @keyframes cursor-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .terminal-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 15px;
+      background-color: #2563EB;
+      vertical-align: middle;
+      animation: cursor-blink 1s step-end infinite;
+    }
+
+    /* Button Micro-interaction Glow */
+    .btn-primary-glow {
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease-out, box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-primary-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px -6px rgba(37, 99, 235, 0.45);
+    }
+    .btn-glass-lift {
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease-out, border-color 150ms ease-out;
+    }
+    .btn-glass-lift:hover {
+      transform: translateY(-2px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-tilt-card, .reveal-item, .btn-primary-glow, .btn-glass-lift {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+      .terminal-cursor {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- 1. Sticky Glassmorphism Navbar -->
+    <header class="sticky top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-outline-subtle">
+      <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <!-- Left: Minimalist Flat 2D Geometric Lion-in-Hexagon SVG Emblem + SethOS Wordmark -->
+        <a href="#accueil" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm shrink-0">
+          <svg class="w-8 h-8 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="#0F1623" stroke="#F8FAFC" stroke-width="2" stroke-linejoin="round"></polygon>
+            <polygon points="20,5.5 32.5,12.5 32.5,27.5 20,34.5 7.5,27.5 7.5,12.5" stroke="#2563EB" stroke-width="1.5" stroke-linejoin="round"></polygon>
+            <path d="M20 9L26 13L29 19L25.5 26L20 30L14.5 26L11 19L14 13L20 9Z" fill="#F8FAFC"></path>
+            <path d="M15.5 16.5L18 18L16.5 19.5L15.5 16.5ZM24.5 16.5L22 18L23.5 19.5L24.5 16.5Z" fill="#080C14"></path>
+            <path d="M18 22H22L20 24.5L18 22Z" fill="#2563EB"></path>
+            <path d="M17.5 26L20 27.5L22.5 26" stroke="#080C14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tracking-tight">SethOS</span>
+        </a>
+
+        <!-- Center: Navigation Links (Desktop) -->
+        <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#accueil" class="font-label text-label-lg text-on-surface hover:text-primary-hover transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Accueil</span>
+          </a>
+          <a href="#fonctionnalites" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Fonctionnalités</span>
+          </a>
+          <a href="#apercu" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Aperçu</span>
+          </a>
+          <a href="#prerequis" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Prérequis</span>
+          </a>
+          <a href="#ecosysteme" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Documentation</span>
+          </a>
+        </nav>
+
+        <!-- Right: Language Pill FR + Primary Download Button + Mobile Menu Toggle -->
+        <div class="flex items-center gap-gutter-sm">
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center px-2.5 py-1 rounded-full bg-surface-container border border-outline-subtle text-silver-muted">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">FR</span>
+          </span>
+          <a href="#ecosysteme" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="btn-primary-glow hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded-md bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Télécharger SethOS</span>
+          </a>
+          <button id="mobile-menu-toggle" type="button" aria-label="Ouvrir le menu de navigation" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-container border border-outline-subtle text-on-surface hover:bg-surface-container-high">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" hidden class="lg:hidden border-t border-outline-subtle bg-surface/95 backdrop-blur-md px-page-margin py-gutter-md">
+        <nav aria-label="Navigation mobile" class="flex flex-col gap-gutter-sm">
+          <a href="#accueil" class="mobile-nav-link py-2 font-label text-label-lg text-on-surface">
+            <span data-design-text-token="label-lg">Accueil</span>
+          </a>
+          <a href="#fonctionnalites" class="mobile-nav-link py-2 font-label text-label-lg text-on-surface-variant">
+            <span data-design-text-token="label-lg">Fonctionnalités</span>
+          </a>
+          <a href="#apercu" class="mobile-nav-link py-2 font-label text-label-lg text-on-surface-variant">
+            <span data-design-text-token="label-lg">Aperçu</span>
+          </a>
+          <a href="#prerequis" class="mobile-nav-link py-2 font-label text-label-lg text-on-surface-variant">
+            <span data-design-text-token="label-lg">Prérequis</span>
+          </a>
+          <a href="#ecosysteme" class="mobile-nav-link py-2 font-label text-label-lg text-on-surface-variant">
+            <span data-design-text-token="label-lg">Documentation</span>
+          </a>
+          <a href="#ecosysteme" class="mobile-nav-link mt-gutter-xs inline-flex items-center justify-center px-gutter-md py-2.5 rounded-md bg-primary text-on-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Télécharger SethOS</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. Centered Hero Section with 3D Scroll Tilt Laptop Mockup -->
+      <section id="accueil" class="relative overflow-hidden pt-section-sm pb-section-lg md:pt-20 md:pb-section-lg">
+        <div class="max-w-6xl mx-auto px-page-margin flex flex-col items-center text-center">
+          <!-- Top Pill Badge with Emerald Green Dot -->
+          <div data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-sm px-4 py-1.5 rounded-full bg-surface-container border border-outline-subtle text-silver-muted mb-gutter-lg">
+            <span class="w-2 h-2 rounded-full bg-emerald-dot shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Sécurisé • Ultra-Rapide • Open Source</span>
+          </div>
+
+          <!-- Large Gradient Headline (White to Silver) -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl max-w-4xl text-balance bg-gradient-to-b from-on-surface to-silver-muted bg-clip-text text-transparent mb-gutter-lg">
+            SethOS : La puissance et la fluidité repensées pour votre quotidien.
+          </h1>
+
+          <!-- Subtitle -->
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-2xl text-pretty mb-gutter-xl">
+            Une architecture moderne, sécurisée et intuitive conçue pour libérer tout le potentiel de votre ordinateur.
+          </p>
+
+          <!-- Two CTA Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md mb-14">
+            <a href="#ecosysteme" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="btn-primary-glow inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Obtenir SethOS</span>
+            </a>
+
+            <a href="#ecosysteme" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="btn-glass-lift inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-surface-container/80 backdrop-blur-sm text-on-surface border border-outline-subtle hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <svg class="w-4 h-4 shrink-0 text-on-surface-variant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+              </svg>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Documentation</span>
+            </a>
+          </div>
+
+          <!-- Centerpiece Visual: 3D Scroll-Tilting Laptop Mockup with Subtle Blue Ambient Glow -->
+          <div class="hero-tilt-stage relative w-full max-w-4xl mx-auto">
+            <div class="hero-ambient-glow absolute -inset-12 pointer-events-none" aria-hidden="true"></div>
+            <div id="hero-laptop-frame" class="hero-tilt-card relative rounded-2xl border border-outline-subtle bg-surface-container p-2 md:p-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCV1vUzIh0mUp93m4fV0SgIvO-PXgGWUydQxpJr3b8IYcw_8kV2jS3dqYIAAvga8AkQa7pw_zwBSF6LtY3E8stlNhxMp4Rz7IqvDh6ryaF44qCESX2zH7dO_TIvibNrDw0YX7YQg4EVHiAPZj58gNd5lDHb0i9GiNiHk7fi43A5UBAgeZ_DCTVFnZQdaKiPHer2QT5DsbZaeF9P285NQTee541-C_XlpQuNzuwyaNACZa1Ly8uRbbENKsb6Zg" alt="Ordinateur portable exécutant l&#39;interface de bureau sombre de SethOS Desktop 1.0" class="w-full h-auto aspect-video object-cover rounded-xl" data-stitch-original-src="023d1d4c5e60d537===../../images/hero_laptop_mockup.jpg">
+            </div>
+          </div>
+
+          <!-- Specs Bar Right Below the Laptop -->
+          <div class="mt-gutter-lg inline-flex flex-wrap items-center justify-center gap-x-gutter-lg gap-y-gutter-sm px-gutter-lg py-3 rounded-full bg-surface-container border border-outline-subtle">
+            <div class="inline-flex items-center gap-gutter-sm">
+              <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"></path>
+              </svg>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-silver-muted">Architecture x86_64 / ARM64</span>
+            </div>
+            <span class="hidden sm:inline-block w-px h-4 bg-outline-subtle" aria-hidden="true"></span>
+            <div class="inline-flex items-center gap-gutter-sm">
+              <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-silver-muted">Noyau optimisé</span>
+            </div>
+            <span class="hidden sm:inline-block w-px h-4 bg-outline-subtle" aria-hidden="true"></span>
+            <div class="inline-flex items-center gap-gutter-sm">
+              <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-silver-muted">SethOS Desktop 1.0</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Visual Gallery ("L'expérience SethOS en images") with Magnetic Spotlight & Lightbox -->
+      <section id="apercu" class="py-section-lg border-t border-outline-subtle">
+        <div class="max-w-6xl mx-auto px-page-margin">
+          <div class="reveal-item max-w-2xl mb-section-sm">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface mb-gutter-sm">
+              L&#39;expérience SethOS en images
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+              Chaque interface a été dessinée pour éliminer le superflu et mettre vos projets au premier plan.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-gutter-lg items-stretch">
+            <!-- Card 1: Bureau épuré -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="spotlight-card reveal-item group lg:col-span-2 bg-surface-container border border-outline-subtle rounded-lg overflow-hidden flex flex-col h-full">
+              <div class="aspect-video w-full overflow-hidden border-b border-outline-subtle bg-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC-lT4qWNls59w3dUOAj1VvbpHWBsZDbDboDPSQPTTpiA22jlcQ2io2m8WmLN8TcETJzrUj63KxLctLjTSI5CALVEORYcoPNZqxuqqoFI3Ht0BnFBAUlr-uVCAajC8GI2rCpPVM6NpXLnyNEv9QvW5NfbOjlAxl99Vymcsq1afR0E6Svhvuy0eTmNWOhaRvhtkrfeZfjXSecvahxvi16eDlu3OWXNU35XzcRPiSuB4zp3Q0OngM9Der" alt="Aperçu du bureau épuré de SethOS" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="a55a8a0f6fd9ba0f===../../images/gallery_desktop.jpg">
+              </div>
+              <div class="p-gutter-lg flex flex-col flex-1 gap-gutter-md">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-container">Bureau épuré</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Un espace de travail sans distraction avec dock flottant adaptatif.</p>
+                </header>
+                <footer class="mt-auto pt-gutter-sm flex items-center justify-end">
+                  <button type="button" data-preview-src="../../images/gallery_desktop.jpg" data-preview-title="Bureau épuré" class="preview-trigger inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-sm bg-surface-container-high text-on-surface border border-outline-subtle hover:border-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <svg class="w-3.5 h-3.5 text-on-surface-variant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                      <line x1="11" y1="8" x2="11" y2="14"></line>
+                      <line x1="8" y1="11" x2="14" y2="11"></line>
+                    </svg>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Agrandir</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Card 2: Multitâche & Fenêtres -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="spotlight-card reveal-item group lg:col-span-2 bg-surface-container border border-outline-subtle rounded-lg overflow-hidden flex flex-col h-full">
+              <div class="aspect-video w-full overflow-hidden border-b border-outline-subtle bg-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDdGpSRMXiX9R0Xj3S2w92uEXd7F6DIrM9A_rOV4UShTtk1Un0F00ApN1ZVy2DjgJMVVNN0dYcriyhinzTbYTKkZrFj8YkGWCbwWc3EVEVhxsQ70oUEyxSHPXgEPKwULNWFjy4OiC2YhqPJMPAyH4uS_np2FIUa_pb384vOcoWUfk-o8WhN7O6TJaHwMypW67JACwOBuVWZb4hPFOIGtKmAgIg4I8Bjw_lO2T7qDOooJcwGujaZVNBlKl5EYZY" alt="Aperçu du multitâche et de la gestion des fenêtres sur SethOS" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="3a962aa6b74d08d2===../../images/gallery_multitasking.jpg">
+              </div>
+              <div class="p-gutter-lg flex flex-col flex-1 gap-gutter-md">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-container">Multitâche &amp; Fenêtres</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Pavage intelligent et bureaux virtuels à latence nulle.</p>
+                </header>
+                <footer class="mt-auto pt-gutter-sm flex items-center justify-end">
+                  <button type="button" data-preview-src="../../images/gallery_multitasking.jpg" data-preview-title="Multitâche &amp; Fenêtres" class="preview-trigger inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-sm bg-surface-container-high text-on-surface border border-outline-subtle hover:border-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <svg class="w-3.5 h-3.5 text-on-surface-variant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                      <line x1="11" y1="8" x2="11" y2="14"></line>
+                      <line x1="8" y1="11" x2="14" y2="11"></line>
+                    </svg>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Agrandir</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Card 3: Menu d'applications -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="spotlight-card reveal-item group lg:col-span-2 bg-surface-container border border-outline-subtle rounded-lg overflow-hidden flex flex-col h-full">
+              <div class="aspect-video w-full overflow-hidden border-b border-outline-subtle bg-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8v4TdTfPWAq9rHnTvzPMdVvHZ5VTGfpL_abIs19_30ItnGqoh-v38TZLSkX-4xshYCIOQTpHGDJtnJbIXlYJcNtdBEeO5FkVTgMRHPL2szzm29Rte-VJBM4GgbpH9gw04QsF9ZaI64WYWK57Aevo1l_Eq_mdgxGzPQU55_RAhFftZ9QpCYRYwbrdVFRHDdHV8TGCrldSkGVcMxBu03uVYlUlHHAlRKU7lg8jyjq_HL643Bw8RuYEvarI" alt="Aperçu du menu d&#39;applications SethOS" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="6c95590a1a99b5cf===../../images/gallery_app_menu.jpg">
+              </div>
+              <div class="p-gutter-lg flex flex-col flex-1 gap-gutter-md">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-container">Menu d&#39;applications</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Lanceur universel indexé en temps réel au clavier.</p>
+                </header>
+                <footer class="mt-auto pt-gutter-sm flex items-center justify-end">
+                  <button type="button" data-preview-src="../../images/gallery_app_menu.jpg" data-preview-title="Menu d&#39;applications" class="preview-trigger inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-sm bg-surface-container-high text-on-surface border border-outline-subtle hover:border-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <svg class="w-3.5 h-3.5 text-on-surface-variant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                      <line x1="11" y1="8" x2="11" y2="14"></line>
+                      <line x1="8" y1="11" x2="14" y2="11"></line>
+                    </svg>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Agrandir</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Card 4: Terminal SethOS -->
+            <article data-component-id="card-action-wide" data-component-type="card" data-component-variant="action" class="spotlight-card reveal-item group lg:col-span-3 bg-surface-container border border-outline-subtle rounded-lg overflow-hidden flex flex-col h-full">
+              <div class="aspect-video w-full overflow-hidden border-b border-outline-subtle bg-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrByczqh8TGh2ucu5hLER0IatRaZdvmBsld0rTDNBQ_H8qrMHeg6lvCfodh60QbxOYMi3q5Q-YoznS5-6TmFbpaGZwWCntU4bg0BSG2ZBr1wSdxMTs8AXV88fjho73nLdrwnJeevTrt186BK28PMyLICkufbr9SRFxC8j057_8HAUoGtz0YiKGdI7pqw8Gyc-JvMWMhPdcpp49r8zgQFyzO7z7d9GgD8NbEUyH-TmWY3dzBj7hQvX1yGdAw" alt="Aperçu du Terminal natif SethOS" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="837455e93e3328ee===../../images/gallery_terminal.jpg">
+              </div>
+              <div class="p-gutter-lg flex flex-col flex-1 gap-gutter-md">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-container">Terminal SethOS</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Accélération matérielle GPU, onglets natifs et profils Zsh préconfigurés.</p>
+                </header>
+                <footer class="mt-auto pt-gutter-sm flex items-center justify-end">
+                  <button type="button" data-preview-src="../../images/gallery_terminal.jpg" data-preview-title="Terminal SethOS" class="preview-trigger inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-sm bg-surface-container-high text-on-surface border border-outline-subtle hover:border-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <svg class="w-3.5 h-3.5 text-on-surface-variant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                      <line x1="11" y1="8" x2="11" y2="14"></line>
+                      <line x1="8" y1="11" x2="14" y2="11"></line>
+                    </svg>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Agrandir</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Card 5: Centre de contrôle -->
+            <article data-component-id="card-action-wide" data-component-type="card" data-component-variant="action" class="spotlight-card reveal-item group lg:col-span-3 bg-surface-container border border-outline-subtle rounded-lg overflow-hidden flex flex-col h-full">
+              <div class="aspect-video w-full overflow-hidden border-b border-outline-subtle bg-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHRuSN0FyCeT7fprPOB5dgXMBALCQCFqW8KYoaUNtv7HleJjmMp4k8KTzWatpbRROzlq5edoZcV3xh8FTEqY7uT4msDI9FQwOPTiPlQTZksqBt1ZtLv8b4MNpmVQXBfhbUzSY4_xtJ_YvJYhHYawnpFOq77TgJqmJtPW0N_QCoF5zj4s8dwlZIwF0K7YP8qQI26F2CBCw3G8TFzi_VbIW_wEa7UOF7uB8u4s7_8Y2PQwlQdO4rtS76jc4G6jMszqM" alt="Aperçu du Centre de contrôle SethOS" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="ad3b1bd235bcc90d===../../images/gallery_control_center.jpg">
+              </div>
+              <div class="p-gutter-lg flex flex-col flex-1 gap-gutter-md">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-container">Centre de contrôle</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Réseau, audio spatial et profils d&#39;alimentation accessibles en un geste.</p>
+                </header>
+                <footer class="mt-auto pt-gutter-sm flex items-center justify-end">
+                  <button type="button" data-preview-src="../../images/gallery_control_center.jpg" data-preview-title="Centre de contrôle" class="preview-trigger inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-sm bg-surface-container-high text-on-surface border border-outline-subtle hover:border-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <svg class="w-3.5 h-3.5 text-on-surface-variant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                      <line x1="11" y1="8" x2="11" y2="14"></line>
+                      <line x1="8" y1="11" x2="14" y2="11"></line>
+                    </svg>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Agrandir</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Ecosystem & Editions Section + Interactive Animated Terminal -->
+      <section id="ecosysteme" class="py-section-lg border-t border-outline-subtle">
+        <div class="max-w-6xl mx-auto px-page-margin">
+          <div class="reveal-item flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg mb-section-sm">
+            <div class="max-w-2xl">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface mb-gutter-sm">
+                Tout ce dont vous avez besoin, prêt dès le démarrage.
+              </h2>
+              <p id="edition-description" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
+                Édition Standard complète avec suite bureautique, pilotes GPU et assistant local (2,4 Go ISO 64-bit).
+              </p>
+            </div>
+
+            <!-- Interactive Edition Selector -->
+            <div class="inline-flex items-center p-1 rounded-full bg-surface-container border border-outline-subtle self-start lg:self-auto" role="tablist" aria-label="Sélecteur d&#39;édition SethOS">
+              <button type="button" role="tab" aria-selected="true" data-edition="standard" class="edition-btn px-4 py-1.5 rounded-full bg-primary text-on-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Édition Standard • ISO 64-bit</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-edition="lite" class="edition-btn px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Édition Lite</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3 Spotlight Feature Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch mb-gutter-lg">
+            <!-- Card 1: Productivité & Bureautique -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="spotlight-card reveal-item bg-surface-container border border-outline-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
+              <div class="w-10 h-10 rounded-md bg-primary-container/60 border border-outline-subtle flex items-center justify-center text-primary">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="8" y1="13" x2="16" y2="13"></line>
+                  <line x1="8" y1="17" x2="13" y2="17"></line>
+                </svg>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-container">Productivité &amp; Bureautique</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Compatibilité native et fidèle avec vos documents professionnels .docx, .xlsx, .pptx et .pdf dès l&#39;installation.
+                </p>
+              </header>
+              <div class="mt-auto pt-gutter-sm flex flex-wrap gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-surface-container-high text-silver-muted border border-outline-subtle">.docx</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-surface-container-high text-silver-muted border border-outline-subtle">.xlsx</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-surface-container-high text-silver-muted border border-outline-subtle">.pptx</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-surface-container-high text-silver-muted border border-outline-subtle">.pdf</span>
+              </div>
+            </article>
+
+            <!-- Card 2: Compatibilité Logicielle -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="spotlight-card reveal-item bg-surface-container border border-outline-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
+              <div class="w-10 h-10 rounded-md bg-primary-container/60 border border-outline-subtle flex items-center justify-center text-primary">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-container">Compatibilité Logicielle</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Exécutez vos applications favorites, conteneurs et chaînes d&#39;outils de développement sans friction ni perte de performance.
+                </p>
+              </header>
+              <div class="mt-auto pt-gutter-sm flex flex-wrap gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-surface-container-high text-silver-muted border border-outline-subtle">Flatpak</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-surface-container-high text-silver-muted border border-outline-subtle">OCI / Docker</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-surface-container-high text-silver-muted border border-outline-subtle">POSIX</span>
+              </div>
+            </article>
+
+            <!-- Card 3: Assistant Intelligent Intégré -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="spotlight-card reveal-item bg-surface-container border border-outline-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
+              <div class="w-10 h-10 rounded-md bg-primary-container/60 border border-outline-subtle flex items-center justify-center text-primary">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"></path>
+                </svg>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-container">Assistant Intelligent Intégré</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Une assistance contextuelle directement intégrée au cœur du système pour automatiser vos tâches tout en respectant vos données.
+                </p>
+              </header>
+              <div class="mt-auto pt-gutter-sm flex flex-wrap gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-surface-container-high text-silver-muted border border-outline-subtle">Exécution locale</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-surface-container-high text-silver-muted border border-outline-subtle">Raccourci global</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Interactive Block: Animated SethOS Terminal (Left) + System Performance (Right) -->
+          <div class="spotlight-card reveal-item bg-surface-container border border-outline-subtle rounded-xl p-gutter-lg md:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <!-- Left: Animated Terminal -->
+            <div class="lg:col-span-7 bg-surface border border-outline-subtle rounded-lg overflow-hidden flex flex-col">
+              <div class="px-gutter-md py-2.5 border-b border-outline-subtle bg-surface-container-high/50 flex items-center justify-between gap-gutter-sm">
+                <div class="inline-flex items-center gap-gutter-sm">
+                  <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="4 17 10 11 4 5"></polyline>
+                    <line x1="12" y1="19" x2="20" y2="19"></line>
+                  </svg>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-silver-muted">sethos-shell — zsh</span>
+                </div>
+                <button id="replay-terminal" type="button" class="inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded-sm bg-surface-container border border-outline-subtle text-silver-muted hover:text-on-surface hover:border-primary transition-colors duration-state-change">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="1 4 1 10 7 10"></polyline>
+                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                  </svg>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Relancer</span>
+                </button>
+              </div>
+              <div id="terminal-body" class="p-gutter-md font-mono text-mono-sm min-h-[176px] flex flex-col gap-1.5 text-on-surface">
+                <div><span class="text-on-primary-container">camille@sethos</span> <span class="text-on-surface-variant">~ %</span> <span id="term-cmd">sethos --info</span><span id="term-cursor" class="terminal-cursor"></span></div>
+                <div id="term-out-1" class="text-silver-muted">kernel: 6.12-sethos-opt (x86_64)</div>
+                <div id="term-out-2" class="text-silver-muted">memory: 380MB / 16GB (2.3%)</div>
+                <div id="term-out-3" class="text-silver-muted">boot_time: 3.4s (systemd-parallel)</div>
+                <div id="term-out-4" class="text-emerald-dot">status: secured (LUKS2 + Sandbox)</div>
+              </div>
+            </div>
+
+            <!-- Right: Performance Highlights -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <div class="inline-flex items-center gap-gutter-sm text-on-primary-container">
+                <svg class="w-5 h-5 shrink-0 text-primary-hover" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="7" width="16" height="10" rx="2"></rect>
+                  <line x1="22" y1="11" x2="22" y2="13"></line>
+                  <path d="M9 10l-2 2h4l-2 2"></path>
+                </svg>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Gestion énergétique avancée</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                Démarrage instantané et empreinte mémoire minimale.
+              </h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-balance">
+                Le planificateur SethOS suspend intelligemment les processus inactifs pour libérer la mémoire vive et prolonger votre autonomie.
+              </p>
+              <div class="grid grid-cols-2 gap-gutter-md pt-gutter-xs">
+                <div class="bg-surface border border-outline-subtle rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">380 Mo</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">RAM au repos</span>
+                </div>
+                <div class="bg-surface border border-outline-subtle rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-hover tabular-nums">3,4 s</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Démarrage complet</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Bento Grid ("Pourquoi choisir SethOS") & System Requirements -->
+      <section id="fonctionnalites" class="py-section-lg border-t border-outline-subtle">
+        <div class="max-w-6xl mx-auto px-page-margin">
+          <div class="reveal-item max-w-2xl mb-section-sm">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface mb-gutter-sm">
+              Pourquoi choisir SethOS
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
+              Une fondation technique pensée pour durer, alliant rapidité d&#39;exécution et contrôle total.
+            </p>
+          </div>
+
+          <!-- 3x2 Grid of 6 Spotlight Feature Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch mb-section-lg">
+            <!-- 1. Démarrage Instantané -->
+            <article class="spotlight-card reveal-item bg-surface-container border border-outline-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
+              <div class="w-10 h-10 rounded-md bg-surface-container-high border border-outline-subtle flex items-center justify-center text-primary">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Démarrage Instantané</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Initialisation parallèle des services critiques pour un bureau opérationnel en quelques secondes.
+                </p>
+              </div>
+            </article>
+
+            <!-- 2. Sécurité Renforcée -->
+            <article class="spotlight-card reveal-item bg-surface-container border border-outline-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
+              <div class="w-10 h-10 rounded-md bg-surface-container-high border border-outline-subtle flex items-center justify-center text-primary">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Sécurité Renforcée</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Bac à sable strict des applications, chiffrement natif et pare-feu configuré par défaut.
+                </p>
+              </div>
+            </article>
+
+            <!-- 3. Interface Intuitive -->
+            <article class="spotlight-card reveal-item bg-surface-container border border-outline-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
+              <div class="w-10 h-10 rounded-md bg-surface-container-high border border-outline-subtle flex items-center justify-center text-primary">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <path d="M3 9h18"></path>
+                  <path d="M9 21V9"></path>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Interface Intuitive</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Gestes fluides, raccourcis cohérents et typographie lisible sur tous les écrans haute densité.
+                </p>
+              </div>
+            </article>
+
+            <!-- 4. Souveraineté & Liberté -->
+            <article class="spotlight-card reveal-item bg-surface-container border border-outline-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
+              <div class="w-10 h-10 rounded-md bg-surface-container-high border border-outline-subtle flex items-center justify-center text-primary">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Souveraineté &amp; Liberté</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Code source ouvert, zéro télémétrie cachée et contrôle absolu sur vos fichiers locaux.
+                </p>
+              </div>
+            </article>
+
+            <!-- 5. Mises à jour Fluides -->
+            <article class="spotlight-card reveal-item bg-surface-container border border-outline-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
+              <div class="w-10 h-10 rounded-md bg-surface-container-high border border-outline-subtle flex items-center justify-center text-primary">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+                  <path d="M16 16h5v5"></path>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Mises à jour Fluides</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Mises à niveau atomiques en arrière-plan avec retour arrière instantané en cas de besoin.
+                </p>
+              </div>
+            </article>
+
+            <!-- 6. Prêt pour l'Avenir -->
+            <article class="spotlight-card reveal-item bg-surface-container border border-outline-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
+              <div class="w-10 h-10 rounded-md bg-surface-container-high border border-outline-subtle flex items-center justify-center text-primary">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Prêt pour l&#39;Avenir</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Support natif de Wayland, Vulkan et des dernières architectures x86_64 et ARM64.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- System Requirements Strip (4 clean columns) -->
+          <div id="prerequis" class="spotlight-card reveal-item bg-surface-container border border-outline-subtle rounded-xl p-gutter-lg md:p-gutter-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm mb-gutter-lg pb-gutter-md border-b border-outline-subtle">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Configuration Minimale</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Compatible PC fixes, portables et stations ARM64</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded-md bg-surface border border-outline-subtle flex items-center justify-center text-primary shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                    <rect x="9" y="9" width="6" height="6"></rect>
+                    <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"></path>
+                  </svg>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Processeur</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Dual-Core 2.0 GHz</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded-md bg-surface border border-outline-subtle flex items-center justify-center text-primary shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 19v-3M10 19v-3M14 19v-3M18 19v-3M8 11V9M16 11V9M12 11V9"></path>
+                    <rect x="2" y="5" width="20" height="11" rx="2"></rect>
+                  </svg>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Mémoire vive</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">4 Go min / 8 Go rec.</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded-md bg-surface border border-outline-subtle flex items-center justify-center text-primary shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="22" y1="12" x2="2" y2="12"></line>
+                    <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path>
+                    <line x1="6" y1="16" x2="6.01" y2="16"></line>
+                    <line x1="10" y1="16" x2="10.01" y2="16"></line>
+                  </svg>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Stockage</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">20 Go SSD</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded-md bg-surface border border-outline-subtle flex items-center justify-center text-primary shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                  </svg>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Graphismes</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">OpenGL 3.3+</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Community & Support Section -->
+      <section id="communaute" class="py-section-lg border-t border-outline-subtle">
+        <div class="max-w-6xl mx-auto px-page-margin">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Card 1: Communauté -->
+            <a href="#communaute" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="spotlight-card reveal-item bg-surface-container border border-outline-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary h-full">
+              <div class="flex items-center justify-between">
+                <div class="w-10 h-10 rounded-md bg-surface-container-high border border-outline-subtle flex items-center justify-center text-primary">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </div>
+                <svg class="w-4 h-4 text-on-surface-variant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-container">Communauté</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Échangez avec des milliers d&#39;utilisateurs francophones, partagez vos astuces et recevez de l&#39;entraide.
+                </p>
+              </div>
+            </a>
+
+            <!-- Card 2: Contribuer -->
+            <a href="#communaute" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="spotlight-card reveal-item bg-surface-container border border-outline-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary h-full">
+              <div class="flex items-center justify-between">
+                <div class="w-10 h-10 rounded-md bg-surface-container-high border border-outline-subtle flex items-center justify-center text-primary">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="18" cy="18" r="3"></circle>
+                    <circle cx="6" cy="6" r="3"></circle>
+                    <path d="M6 21V9a9 9 0 0 0 9 9"></path>
+                  </svg>
+                </div>
+                <svg class="w-4 h-4 text-on-surface-variant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-container">Contribuer</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Explorez nos dépôts Git, soumettez vos correctifs ou participez aux traductions et tests système.
+                </p>
+              </div>
+            </a>
+
+            <!-- Card 3: Organisations -->
+            <a href="#communaute" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="spotlight-card reveal-item bg-surface-container border border-outline-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary h-full">
+              <div class="flex items-center justify-between">
+                <div class="w-10 h-10 rounded-md bg-surface-container-high border border-outline-subtle flex items-center justify-center text-primary">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                    <path d="M9 22v-4h6v4"></path>
+                    <path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"></path>
+                  </svg>
+                </div>
+                <svg class="w-4 h-4 text-on-surface-variant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-container">Organisations</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Déployez SethOS sur votre parc informatique avec support dédié, images personnalisées et gestion centralisée.
+                </p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Dark 4-Column Structured Footer -->
+    <footer class="border-t border-outline-subtle bg-surface py-section-sm">
+      <div class="max-w-6xl mx-auto px-page-margin">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl pb-gutter-xl border-b border-outline-subtle">
+          <!-- Column 1: Brand with Geometric Lion SVG -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="inline-flex items-center gap-gutter-sm">
+              <svg class="w-7 h-7 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="#0F1623" stroke="#F8FAFC" stroke-width="2" stroke-linejoin="round"></polygon>
+                <polygon points="20,5.5 32.5,12.5 32.5,27.5 20,34.5 7.5,27.5 7.5,12.5" stroke="#2563EB" stroke-width="1.5" stroke-linejoin="round"></polygon>
+                <path d="M20 9L26 13L29 19L25.5 26L20 30L14.5 26L11 19L14 13L20 9Z" fill="#F8FAFC"></path>
+                <path d="M15.5 16.5L18 18L16.5 19.5L15.5 16.5ZM24.5 16.5L22 18L23.5 19.5L24.5 16.5Z" fill="#080C14"></path>
+                <path d="M18 22H22L20 24.5L18 22Z" fill="#2563EB"></path>
+              </svg>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">SethOS</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Système d&#39;exploitation nouvelle génération conçu pour la vitesse, la sécurité et la productivité.
+            </p>
+          </div>
+
+          <!-- Column 2: Système -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Système</h4>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li>
+                <a href="#ecosysteme" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="body-sm">Téléchargement ISO</span>
+                </a>
+              </li>
+              <li>
+                <a href="#apercu" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="body-sm">Notes de version</span>
+                </a>
+              </li>
+              <li>
+                <a href="#prerequis" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="body-sm">Configuration requise</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Ressources -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Ressources</h4>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li>
+                <a href="#ecosysteme" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="body-sm">Documentation</span>
+                </a>
+              </li>
+              <li>
+                <a href="#fonctionnalites" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="body-sm">Architecture noyau</span>
+                </a>
+              </li>
+              <li>
+                <a href="#communaute" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="body-sm">Code source</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 4: Projet -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Projet</h4>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li>
+                <a href="#communaute" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="body-sm">Contact</span>
+                </a>
+              </li>
+              <li>
+                <a href="#communaute" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="body-sm">Sécurité &amp; Audits</span>
+                </a>
+              </li>
+              <li>
+                <a href="#communaute" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="body-sm">Mentions légales</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">© 2026 SethOS</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">SethOS Desktop 1.0 • x86_64 / ARM64</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Lightbox Modal for Gallery "Agrandir" Buttons -->
+  <div id="gallery-modal" hidden class="fixed inset-0 z-50 bg-surface/90 backdrop-blur-md flex items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="max-w-4xl w-full bg-surface-container border border-outline-subtle rounded-xl overflow-hidden flex flex-col">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline-subtle flex items-center justify-between">
+        <h3 id="modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Aperçu</h3>
+        <button id="modal-close" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Fermer l&#39;aperçu" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-container-high text-on-surface border border-outline-subtle hover:border-primary transition-colors duration-state-change">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="p-gutter-md bg-surface">
+        <img id="modal-image" src alt class="w-full h-auto max-h-[75vh] object-contain rounded-lg">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Mobile Menu Toggle
+      var mobileToggle = document.getElementById('mobile-menu-toggle');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (mobileToggle && mobileMenu) {
+        mobileToggle.addEventListener('click', function () {
+          var isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            mobileMenu.removeAttribute('hidden');
+            mobileToggle.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileMenu.setAttribute('hidden', '');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.setAttribute('hidden', '');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 2. Hero 3D Scroll Tilt (60fps via rAF)
+      var laptopFrame = document.getElementById('hero-laptop-frame');
+      var ticking = false;
+      function updateScrollTilt() {
+        ticking = false;
+        if (!laptopFrame) return;
+        var scrollY = window.scrollY || window.pageYOffset || 0;
+        var progress = Math.min(Math.max(scrollY / 360, 0), 1);
+        var rotateX = (14 * (1 - progress)).toFixed(2);
+        var scale = (0.96 + 0.04 * progress).toFixed(4);
+        laptopFrame.style.transform = 'rotateX(' + rotateX + 'deg) scale(' + scale + ')';
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          window.requestAnimationFrame(updateScrollTilt);
+          ticking = true;
+        }
+      }, { passive: true });
+
+      // 3. Magnetic Spotlight Cards (--mouse-x, --mouse-y)
+      document.querySelectorAll('.spotlight-card').forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+          var rect = card.getBoundingClientRect();
+          var x = e.clientX - rect.left;
+          var y = e.clientY - rect.top;
+          card.style.setProperty('--mouse-x', x + 'px');
+          card.style.setProperty('--mouse-y', y + 'px');
+        });
+      });
+
+      // 4. Stagger Reveal via IntersectionObserver (80ms step)
+      var revealItems = document.querySelectorAll('.reveal-item');
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry, idx) {
+            if (entry.isIntersecting) {
+              var el = entry.target;
+              el.style.animationDelay = (idx % 6) * 80 + 'ms';
+              el.classList.add('reveal-animate');
+              observer.unobserve(el);
+            }
+          });
+        }, { rootMargin: '80px 0px', threshold: 0.05 });
+
+        revealItems.forEach(function (el) {
+          observer.observe(el);
+        });
+      }
+
+      // 5. Interactive Animated SethOS Terminal
+      var termCmd = document.getElementById('term-cmd');
+      var termOuts = [
+        document.getElementById('term-out-1'),
+        document.getElementById('term-out-2'),
+        document.getElementById('term-out-3'),
+        document.getElementById('term-out-4')
+      ];
+      var replayBtn = document.getElementById('replay-terminal');
+      var termTimer = null;
+
+      function runTerminalAnimation() {
+        if (!termCmd) return;
+        if (termTimer) clearTimeout(termTimer);
+        var command = 'sethos --info';
+        termCmd.textContent = '';
+        termOuts.forEach(function (out) { if (out) out.style.opacity = '0'; });
+
+        var i = 0;
+        function typeNext() {
+          if (i < command.length) {
+            termCmd.textContent += command.charAt(i);
+            i++;
+            termTimer = setTimeout(typeNext, 45);
+          } else {
+            termOuts.forEach(function (out, idx) {
+              if (!out) return;
+              setTimeout(function () {
+                out.style.transition = 'opacity 220ms ease-out';
+                out.style.opacity = '1';
+              }, 140 * (idx + 1));
+            });
+          }
+        }
+        typeNext();
+      }
+      if (replayBtn) {
+        replayBtn.addEventListener('click', runTerminalAnimation);
+      }
+
+      // 6. Edition Selector (Standard vs Lite)
+      var editionBtns = document.querySelectorAll('.edition-btn');
+      var editionDesc = document.getElementById('edition-description');
+      editionBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var ed = btn.getAttribute('data-edition');
+          editionBtns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            if (active) {
+              b.classList.remove('text-on-surface-variant', 'hover:text-on-surface');
+              b.classList.add('bg-primary', 'text-on-primary');
+            } else {
+              b.classList.remove('bg-primary', 'text-on-primary');
+              b.classList.add('text-on-surface-variant', 'hover:text-on-surface');
+            }
+          });
+          if (editionDesc) {
+            editionDesc.textContent = ed === 'lite'
+              ? 'Édition Lite minimaliste pour machines légères et conteneurs (1,1 Go ISO 64-bit).'
+              : 'Édition Standard complète avec suite bureautique, pilotes GPU et assistant local (2,4 Go ISO 64-bit).';
+          }
+        });
+      });
+
+      // 7. Lightbox Modal for Gallery "Agrandir" Buttons
+      var modal = document.getElementById('gallery-modal');
+      var modalImg = document.getElementById('modal-image');
+      var modalTitle = document.getElementById('modal-title');
+      var closeBtn = document.getElementById('modal-close');
+      var triggers = document.querySelectorAll('.preview-trigger');
+
+      function closeModal() {
+        if (!modal) return;
+        modal.setAttribute('hidden', '');
+      }
+
+      triggers.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var src = btn.getAttribute('data-preview-src');
+          var title = btn.getAttribute('data-preview-title');
+          if (modalImg && src) {
+            modalImg.src = src;
+            modalImg.alt = title || 'Aperçu SethOS';
+          }
+          if (modalTitle && title) {
+            modalTitle.textContent = title;
+          }
+          if (modal) {
+            modal.removeAttribute('hidden');
+          }
+        });
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeModal();
+      });
+    })();
+  </script>
+
+
+</body></html>
