@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+<title>SETH-OS</title>
+<rect width="512" height="512" fill="#fff"/>
+<g fill="none" stroke="#211e1f" stroke-width="30" stroke-linecap="square">
+<path d="M224 126h-48c-36 0-58 22-58 58s22 58 58 58h48"/>
+<path d="M288 126h48c36 0 58 22 58 58s-22 58-58 58h-48"/>
+<path d="M224 290h-48c-36 0-58-22-58-58s22-58 58-58h48"/>
+<path d="M288 290h48c36 0 58-22 58-58s-22-58-58-58h-48"/>
+</g>
+<path d="M224 166h64v45h-64z" fill="#f76f23"/>
+<path d="M224 211h64v45h-64z" fill="#059f52"/>
+<text x="256" y="392" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="300" letter-spacing="-2" fill="#211e1f">SETH-OS</text>
+</svg>
