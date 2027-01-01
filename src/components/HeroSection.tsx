@@ -56,16 +56,16 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
             aria-hidden="true"
           />
           <span className="font-label text-label-sm">
-            Sécurisé • Ultra-Rapide • Open Source
+            Prototype en développement • Code source sur GitHub
           </span>
         </div>
 
         <h1 className="font-display text-display-xl-mobile md:text-display-xl max-w-4xl text-balance bg-gradient-to-b from-on-surface to-silver-muted bg-clip-text text-transparent mb-gutter-lg">
-          SethOS : La puissance et la fluidité repensées pour votre quotidien.
+          SETH-OS : une distribution Linux en construction.
         </h1>
 
         <p className="font-body text-body-lg text-on-surface-variant max-w-2xl text-pretty mb-gutter-xl">
-          Une architecture moderne, sécurisée et intuitive conçue pour libérer tout le potentiel de votre ordinateur.
+          Une base Ubuntu 24.04 LTS personnalisée est en cours de préparation. Les fonctionnalités sont publiées après vérification.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-gutter-md mb-14">
@@ -75,7 +75,7 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
             className="btn-primary-glow inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover font-label text-label-lg whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Obtenir SethOS</span>
+            <span>Suivre le projet</span>
           </button>
 
           <button
@@ -103,8 +103,8 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
           >
             <ImageWithFallback
               src={HERO_IMAGE_URL}
-              alt="Ordinateur portable exécutant l'interface de bureau sombre de SethOS Desktop 1.0"
-              fallbackTitle="SethOS Desktop 1.0"
+              alt="Ordinateur portable exécutant l'interface de bureau sombre de Prototype live en développement"
+              fallbackTitle="Prototype live en développement"
               className="w-full h-auto aspect-video object-cover rounded-xl"
             />
           </div>
@@ -114,7 +114,7 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
           <div className="inline-flex items-center gap-gutter-sm">
             <Cpu className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
             <span className="font-mono text-mono-sm text-silver-muted">
-              Architecture x86_64 / ARM64
+              Cible actuelle : AMD64
             </span>
           </div>
           <span
@@ -124,7 +124,7 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
           <div className="inline-flex items-center gap-gutter-sm">
             <Zap className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
             <span className="font-mono text-mono-sm text-silver-muted">
-              Noyau optimisé
+              Noyau Ubuntu standard prévu
             </span>
           </div>
           <span
@@ -134,7 +134,7 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
           <div className="inline-flex items-center gap-gutter-sm">
             <Monitor className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
             <span className="font-mono text-mono-sm text-silver-muted">
-              SethOS Desktop 1.0
+              Prototype live en développement
             </span>
           </div>
         </div>
