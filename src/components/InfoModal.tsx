@@ -271,6 +271,14 @@ export function InfoModal({
 
           {modal === 'docs' && (
             <div className="flex flex-col gap-gutter-md">
+              <a
+                href="https://github.com/danielservice225-dot/sethOS/blob/main/docs/FEATURE-STATUS.md"
+                target="_blank"
+                rel="noreferrer"
+                className="font-label text-label-sm text-primary-hover underline underline-offset-4"
+              >
+                Consulter le registre technique et les fonctionnalités vérifiées
+              </a>
               <div className="flex flex-col gap-gutter-xs">
                 <h4 className="font-title text-title-md text-on-surface">
                   1. Installation rapide
