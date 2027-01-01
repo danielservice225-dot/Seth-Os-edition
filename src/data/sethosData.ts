@@ -54,7 +54,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'desktop',
     title: 'Bureau épuré',
-    description: 'Un espace de travail sans distraction avec dock flottant adaptatif.',
+    description: 'Illustration conceptuelle d'un bureau ; le dock SethOS n'est pas intégré à la version de référence.',
     detail:
       'Aperçu conceptuel de l'interface visée. Le compositeur Wayland et le dock SethOS ne sont pas intégrés dans la configuration Ubuntu actuellement versionnée.',
     imageUrl:
@@ -65,7 +65,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'multitasking',
     title: 'Multitâche & Fenêtres',
-    description: 'Pavage intelligent et bureaux virtuels à latence nulle.',
+    description: 'Maquette d'une organisation des fenêtres ; cette fonction n'est pas encore validée.',
     detail:
       'Les fonctions de gestion avancée des fenêtres sont des objectifs d'interface ; elles ne sont pas validées dans une image SethOS.',
     imageUrl:
@@ -76,7 +76,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'app-menu',
     title: 'Menu d’applications',
-    description: 'Lanceur universel indexé en temps réel au clavier.',
+    description: 'Concept de lanceur d'applications ; aucun lanceur SethOS propre n'est actuellement intégré.',
     detail:
       'Maquette de lanceur d'applications. Aucun lanceur SethOS propre n'est actuellement intégré à la base Ubuntu de référence.',
     imageUrl:
@@ -87,7 +87,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'terminal',
     title: 'Terminal SethOS',
-    description: 'Accélération matérielle GPU, onglets natifs et profils Zsh préconfigurés.',
+    description: 'Maquette visuelle du terminal ; le terminal présenté n'est pas une application système SethOS.',
     detail:
       'L'interface terminal présentée est illustrative. La configuration actuelle prévoit le terminal XFCE standard ; aucune accélération Vulkan spécifique SethOS n'est démontrée.',
     imageUrl:
@@ -98,7 +98,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'control-center',
     title: 'Centre de contrôle',
-    description: 'Réseau, audio spatial et profils d’alimentation accessibles en un geste.',
+    description: 'Concept de panneau de réglages ; les fonctions et le matériel compatibles restent à tester.',
     detail:
       'Les réglages réseau et Bluetooth reposent sur les paquets Ubuntu prévus. Les fonctions avancées et la compatibilité matérielle restent à tester.',
     imageUrl:
@@ -166,7 +166,7 @@ export const ECOSYSTEM_CARDS = [
   },
   {
     id: 'assistant',
-    title: 'Assistant Intelligent Intégré',
+    title: 'Assistant IA — objectif futur',
     description:
       'Assistant IA : objectif futur, pas de composant intégré démontré dans le dépôt de référence.',
     tags: ['Exécution locale', 'Raccourci global'],
@@ -177,21 +177,21 @@ export const ECOSYSTEM_CARDS = [
 export const BENTO_FEATURES = [
   {
     id: 'boot',
-    title: 'Démarrage Instantané',
+    title: 'Démarrage — à mesurer',
     description:
       'La durée de démarrage n'a pas encore été mesurée avec un protocole reproductible.',
     icon: 'zap' as const,
   },
   {
     id: 'security',
-    title: 'Sécurité Renforcée',
+    title: 'Sécurité — à auditer',
     description:
       'Les mécanismes de sandbox et le chiffrement par défaut ne sont pas démontrés. La configuration de sécurité doit être auditée.',
     icon: 'shield' as const,
   },
   {
     id: 'interface',
-    title: 'Interface Intuitive',
+    title: 'Interface — en conception',
     description:
       'L'ergonomie du bureau est un objectif de conception ; aucune interface SethOS complète n'est validée dans la base actuelle.',
     icon: 'layout' as const,
@@ -205,14 +205,14 @@ export const BENTO_FEATURES = [
   },
   {
     id: 'updates',
-    title: 'Mises à jour Fluides',
+    title: 'Mises à jour — à définir',
     description:
       'Aucun système de mise à jour atomique ou de retour arrière n'est actuellement démontré.',
     icon: 'refresh' as const,
   },
   {
     id: 'future',
-    title: 'Prêt pour l’Avenir',
+    title: 'Compatibilité — à valider',
     description:
       'La configuration de référence cible actuellement AMD64 et XFCE ; Wayland, Vulkan et ARM64 ne sont pas validés.',
     icon: 'compass' as const,
