@@ -96,10 +96,10 @@ export function FeaturesSection() {
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm mb-gutter-lg pb-gutter-md border-b border-outline-subtle">
             <h3 className="font-title text-title-lg text-on-surface">
-              Configuration Minimale
+              Configuration cible à mesurer
             </h3>
             <span className="font-label text-label-sm text-on-surface-variant">
-              Compatible PC fixes, portables et stations ARM64
+              Cible matérielle en cours de validation
             </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
